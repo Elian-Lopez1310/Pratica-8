@@ -1,0 +1,42 @@
+---
+- name: Preparar servidores Ubuntu para la práctica
+  hosts: all
+  become: true
+  gather_facts: false
+
+  pre_tasks:
+    - name: Actualizar índices APT
+      apt:
+        update_cache: yes
+      changed_when: false
+
+  tasks:
+    - name: Instalar cowsay y htop
+      apt:
+        name:
+          - cowsay
+          - htop
+        state: present
+
+    - name: Crear usuario itla
+      user:
+        name: itla
+        state: present
+        shell: /bin/bash
+        create_home: yes
+
+    - name: Crear carpeta /home/itla/app
+      file:
+        path: /home/itla/app
+        state: directory
+        owner: itla
+        group: itla
+        mode: "0755"
+
+    - name: Crear /home/itla/app/hola.txt
+      copy:
+        dest: /home/itla/app/hola.txt
+        content: "Hola desde Ansible en {{ inventory_hostname }}\n"
+        owner: itla
+        group: itla
+        mode: "0644"

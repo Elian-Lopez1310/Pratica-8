@@ -1,0 +1,35 @@
+services:
+  u1:
+    build: .
+    image: ansible-ubuntu-ssh:latest   # etiqueta para reutilizar
+    container_name: u1
+    ports:
+      - "2221:22"
+
+  u2:
+    image: ansible-ubuntu-ssh:latest
+    container_name: u2
+    ports:
+      - "2222:22"
+    depends_on: [u1]
+
+  u3:
+    image: ansible-ubuntu-ssh:latest
+    container_name: u3
+    ports:
+      - "2223:22"
+    depends_on: [u1]
+
+  u4:
+    image: ansible-ubuntu-ssh:latest
+    container_name: u4
+    ports:
+      - "2224:22"
+    depends_on: [u1]
+
+  u5:
+    image: ansible-ubuntu-ssh:latest
+    container_name: u5
+    ports:
+      - "2225:22"
+    depends_on: [u1]
